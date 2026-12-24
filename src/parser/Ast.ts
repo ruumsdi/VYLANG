@@ -1,22 +1,23 @@
+import { Position } from "../lexer/LexError";
 import { StringPart } from "../lexer/Token";
 
 export type Expr =
-    | { kind: "value"; value: number | boolean | null }
-    | { kind: "text"; parts: StringPart[]; line: number }
-    | { kind: "name"; name: string; line: number }
-    | { kind: "unary"; operator: string; right: Expr; line: number }
-    | { kind: "binary"; operator: string; left: Expr; right: Expr; line: number }
-    | { kind: "call"; name: string; args: Expr[]; line: number };
+    | { kind: "value"; value: number | boolean | null; at: Position }
+    | { kind: "text"; parts: StringPart[]; at: Position }
+    | { kind: "name"; name: string; at: Position }
+    | { kind: "unary"; operator: string; right: Expr; at: Position }
+    | { kind: "binary"; operator: string; left: Expr; right: Expr; at: Position }
+    | { kind: "call"; name: string; args: Expr[]; at: Position };
 
 export type Stmt =
-    | { kind: "bind"; name: string; value: Expr; line: number }
-    | { kind: "change"; name: string; value: Expr; line: number }
-    | { kind: "print"; value: Expr }
-    | { kind: "when"; branches: { test: Expr; body: Stmt[] }[]; otherwise: Stmt[]; line: number }
-    | { kind: "repeat"; count: Expr; body: Stmt[]; line: number }
-    | { kind: "keep"; test: Expr; body: Stmt[]; line: number }
-    | { kind: "chance"; percent: Expr; body: Stmt[]; otherwise: Stmt[]; line: number }
-    | { kind: "swap"; first: string; second: string; line: number }
-    | { kind: "recipe"; name: string; params: string[]; body: Stmt[]; line: number }
-    | { kind: "give"; value: Expr }
-    | { kind: "call"; call: Expr };
+    | { kind: "bind"; name: string; value: Expr; at: Position }
+    | { kind: "change"; name: string; value: Expr; at: Position }
+    | { kind: "print"; value: Expr; at: Position }
+    | { kind: "when"; branches: { test: Expr; body: Stmt[] }[]; otherwise: Stmt[]; at: Position }
+    | { kind: "repeat"; count: Expr; body: Stmt[]; at: Position }
+    | { kind: "keep"; test: Expr; body: Stmt[]; at: Position }
+    | { kind: "chance"; percent: Expr; body: Stmt[]; otherwise: Stmt[]; at: Position }
+    | { kind: "swap"; first: string; second: string; at: Position }
+    | { kind: "recipe"; name: string; params: string[]; body: Stmt[]; at: Position }
+    | { kind: "give"; value: Expr; at: Position }
+    | { kind: "call"; call: Expr; at: Position };
